@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087e8b">
+  <title>AquaTrack — Water Habit Companion</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AquaTrack home"><span class="brand-mark">💧</span><span>AquaTrack<small>WATER HABIT COMPANION</small></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-btn active" data-view="home">Home</button>
+      <button class="nav-btn" data-view="log">Log water</button>
+      <button class="nav-btn" data-view="challenges">Tasks & rewards</button>
+      <button class="nav-btn" data-view="history">My history</button>
+      <button class="nav-btn" data-view="reminders">Reminders</button>
+      <button class="nav-btn" data-view="profile">Profile</button>
+      <button class="nav-btn" data-view="research">Research export</button>
+    </nav>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+  </header>
+
+  <main class="shell">
+    <section class="welcome-row">
+      <div><p class="eyebrow" id="todayLabel">YOUR DAILY CHECK-IN</p><h1 id="welcomeTitle">Small sips. Good habits.</h1><p class="muted">Build a steady water habit at your own pace.</p></div>
+      <div class="date-pill" id="datePill"></div>
+    </section>
+
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <div class="hero-copy"><span class="tag">YOUR DAILY PROGRESS</span><h2>Every sip counts.</h2><p>Track your water intake, celebrate consistency, and take a gentle reminder when you need one.</p><button class="primary-btn" data-go="log">＋ Log a drink</button></div>
+        <div class="water-visual"><div class="water-drop">💧</div><div class="water-caption">One step at a time</div></div>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon">🥤</span><span class="stat-label">TODAY'S INTAKE</span><strong id="todayTotal">0 ml</strong><small id="goalText">Personal goal: 2,000 ml</small></article>
+        <article class="stat-card"><span class="stat-icon">🎯</span><span class="stat-label">DAILY PROGRESS</span><strong id="progressPercent">0%</strong><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><small id="remainingText">2,000 ml to your goal</small></article>
+        <article class="stat-card"><span class="stat-icon">🔥</span><span class="stat-label">HABIT STREAK</span><strong id="streakCount">0 days</strong><small>Days in a row with at least one water log</small></article>
+        <article class="stat-card"><span class="stat-icon">🏅</span><span class="stat-label">REWARDS EARNED</span><strong id="badgeCount">0</strong><small>Personal milestones unlocked</small></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">TODAY</span><h3>Today's water log</h3></div><button class="text-btn" data-go="history">See history →</button></div><div id="todayLogs" class="log-list empty-state">No drinks logged yet. Your first entry starts your progress!</div></article>
+        <article class="panel tip-panel"><span class="eyebrow">A LITTLE ENCOURAGEMENT</span><div class="tip-emoji">🌿</div><h3 id="dailyTip">Listen to your body.</h3><p id="dailyTipText">Take comfortable sips throughout the day. Your needs can vary with activity, weather, and health.</p><span class="tip-foot">AquaTrack reminder</span></article>
+      </div>
+      <article class="panel"><div class="panel-heading"><div><span class="eyebrow">YOUR JOURNEY</span><h3>Recent activity</h3></div></div><div id="weeklyBars" class="weekly-bars"></div></article>
+    </section>
+
+    <section id="view-log" class="view">
+      <div class="section-heading"><span class="eyebrow">INTAKE TRACKER</span><h2>Log your water</h2><p class="muted">Choose an amount or enter your own. Only log what you actually drank.</p></div>
+      <div class="panel log-panel">
+        <h3>How much did you drink?</h3>
+        <div class="amount-grid">
+          <button class="amount-btn" data-amount="150"><span>🥛</span><b>150 ml</b><small>Small glass</small></button>
+          <button class="amount-btn" data-amount="250"><span>🥤</span><b>250 ml</b><small>One glass</small></button>
+          <button class="amount-btn" data-amount="350"><span>🧃</span><b>350 ml</b><small>Large glass</small></button>
+          <button class="amount-btn" data-amount="500"><span>🫗</span><b>500 ml</b><small>Water bottle</small></button>
+        </div>
+        <form id="logForm" class="inline-form"><label for="customAmount">Custom amount (ml)</label><div class="input-row"><input id="customAmount" type="number" min="1" max="2000" placeholder="e.g. 200"><button class="primary-btn" type="submit">Save water log</button></div><small class="muted">Use a reasonable amount. Do not force yourself to drink more than is comfortable.</small></form>
+        <p class="notice" id="logNotice" role="status"></p>
+      </div>
+    </section>
+
+    <section id="view-challenges" class="view">
+      <div class="section-heading"><span class="eyebrow">MAKE IT FUN</span><h2>Tasks & rewards</h2><p class="muted">Small, optional activities to help you build a consistent habit.</p></div>
+      <div class="content-grid">
+        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">DAILY QUESTS</span><h3>Today's gentle tasks</h3></div><span class="tag">Resets daily</span></div><div id="taskList" class="task-list"></div></article>
+        <article class="panel"><span class="eyebrow">YOUR STREAK</span><div class="big-emoji">🔥</div><h3 id="challengeStreak">0-day streak</h3><p class="muted">Your streak counts days when you record at least one drink. It is a habit tracker, not a measure of health. Missing a day is okay—start again whenever you're ready.</p><div class="streak-note">✨ Consistency matters more than perfection.</div></article>
+      </div>
+      <article class="panel"><div class="panel-heading"><div><span class="eyebrow">COLLECTION</span><h3>Your badges</h3></div></div><div id="badgeGrid" class="badge-grid"></div></article>
+    </section>
+
+    <section id="view-history" class="view">
+      <div class="section-heading"><span class="eyebrow">YOUR RECORDS</span><h2>My water history</h2><p class="muted">Review or remove an entry if you logged it by mistake.</p></div>
+      <article class="panel"><div class="panel-heading"><h3>Recent entries</h3><button class="text-btn" id="clearHistory">Clear my logs</button></div><div id="historyList" class="history-list"></div></article>
+    </section>
+
+    <section id="view-reminders" class="view">
+      <div class="section-heading"><span class="eyebrow">GENTLE NUDGES</span><h2>Reminder settings</h2><p class="muted">Choose reminders that fit your school-day schedule.</p></div>
+      <div class="content-grid">
+        <article class="panel"><h3>Scheduled reminders</h3>
+          <label class="toggle-row"><span><b>Enable reminders</b><small>Works while this website is open.</small></span><input type="checkbox" id="remindersEnabled"></label>
+          <div class="form-grid"><label>Start time<input type="time" id="startTime" value="08:00"></label><label>End time<input type="time" id="endTime" value="17:00"></label><label>Frequency<select id="frequency"><option value="30">Every 30 minutes</option><option value="60" selected>Every 1 hour</option><option value="90">Every 1.5 hours</option><option value="120">Every 2 hours</option><option value="180">Every 3 hours</option></select></label></div>
+          <button class="primary-btn" id="saveReminders">Save reminder settings</button><button class="secondary-btn" id="enableNotifications">Allow browser notifications</button><p class="muted small" id="notificationStatus">Browser permission has not been requested.</p>
+        </article>
+        <article class="panel tip-panel"><div class="tip-emoji">🔔</div><h3 id="reminderMessage">A gentle nudge, not a rule.</h3><p>Notifications may be delayed or unavailable when the browser is closed, the device is asleep, or battery-saving settings pause the page. For reliable background notifications, a server-based push service is needed.</p><div class="streak-note">You can pause reminders any time.</div></article>
+      </div>
+    </section>
+
+    <section id="view-profile" class="view">
+      <div class="section-heading"><span class="eyebrow">PARTICIPANT DETAILS</span><h2>My profile</h2><p class="muted">Your profile is saved only in this browser on this device.</p></div>
+      <article class="panel">
+        <form id="profileForm" class="form-grid">
+          <label>Participant ID<input id="participantId" required maxlength="40" placeholder="Your assigned research ID"></label>
+          <label>Full name<input id="fullName" required maxlength="100" placeholder="Your name"></label>
+          <label>Age<input id="age" type="number" min="5" max="100" required></label>
+          <label>Grade level<input id="gradeLevel" required maxlength="40" placeholder="e.g. Grade 6"></label>
+          <label>Sex <span class="muted">(optional)</span><select id="sex"><option value="">Prefer not to say</option><option>Female</option><option>Male</option><option>Other</option></select></label>
+          <label>Daily water goal (ml)<input id="dailyGoal" type="number" min="250" max="5000" step="50" value="2000" required><small class="muted">Use a goal approved by your research adviser or health professional. Needs vary by person.</small></label>
+          <label>Study start date<input id="studyStart" type="date"></label>
+          <label>Study end date<input id="studyEnd" type="date"></label>
+          <div class="full-width"><button class="primary-btn" type="submit">Save profile</button><p class="muted small">No password is collected: a static GitHub Pages website cannot securely authenticate participants. Do not enter private credentials.</p><p id="profileNotice" class="notice" role="status"></p></div>
+        </form>
+      </article>
+    </section>
+
+    <section id="view-research" class="view">
+      <div class="section-heading"><span class="eyebrow">RESEARCH DATA</span><h2>Research export</h2><p class="muted">Export the records stored in this browser. This is not a shared administrator dashboard.</p></div>
+      <div class="content-grid">
+        <article class="panel"><h3>Local data summary</h3><div class="research-stats"><div><strong id="researchParticipants">1</strong><small>Profile on this device</small></div><div><strong id="researchLogs">0</strong><small>Water entries</small></div><div><strong id="researchDays">0</strong><small>Days with entries</small></div></div><button class="primary-btn" id="exportCsv">Download my data (CSV)</button><button class="secondary-btn" id="exportJson">Backup my data (JSON)</button><label class="file-label">Import a previous JSON backup<input type="file" id="importJson" accept=".json,application/json"></label></article>
+        <article class="panel privacy-panel"><span class="eyebrow">IMPORTANT FOR RESEARCH</span><h3>Understand where data is stored</h3><ul><li>Records stay in this browser's local storage.</li><li>Clearing browser data may erase the records.</li><li>Exports contain participant details and intake timestamps. Store them securely and limit access.</li><li>GitHub Pages does not collect or combine students' records automatically.</li><li>Obtain appropriate school approval, parent/guardian consent, and student assent where required.</li></ul><button class="danger-btn" id="deleteAllData">Delete all data from this browser</button></article>
+      </div>
+    </section>
+
+    <footer><span>💧 AquaTrack</span><span>Build healthy habits gently · Your pace matters</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
