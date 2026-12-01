@@ -14,6 +14,7 @@
       <button class="nav-btn active" data-view="home">Home</button>
       <button class="nav-btn" data-view="log">Log water</button>
       <button class="nav-btn" data-view="challenges">Tasks & rewards</button>
+      <button class="nav-btn" data-view="academy">Hydration Academy</button>
       <button class="nav-btn" data-view="history">My history</button>
       <button class="nav-btn" data-view="reminders">Reminders</button>
       <button class="nav-btn" data-view="profile">Profile</button>
@@ -70,6 +71,16 @@
       <article class="panel"><div class="panel-heading"><div><span class="eyebrow">COLLECTION</span><h3>Your badges</h3></div></div><div id="badgeGrid" class="badge-grid"></div></article>
     </section>
 
+    <section id="view-academy" class="view">
+      <div class="section-heading"><span class="eyebrow">LEARN · PLAY · EARN</span><h2>Hydration Academy</h2><p class="muted">Short lessons and mini-games about water, healthy routines, and safe drinking habits.</p></div>
+      <div class="academy-summary"><div><span class="eyebrow">LEARNING POINTS</span><strong id="academyXP">0 XP</strong><small id="academyRank">Bronze Learner</small></div><div><span class="eyebrow">LESSONS COMPLETED</span><strong id="lessonsDone">0</strong></div><div><span class="eyebrow">QUIZ BEST SCORE</span><strong id="quizBest">0%</strong></div></div>
+      <article class="panel daily-knowledge"><span class="eyebrow">KNOWLEDGE OF THE DAY</span><h3 id="dailyFactTitle">Water helps your body do many jobs</h3><p id="dailyFactText" class="muted"></p><small id="dailyFactSource" class="muted"></small></article>
+      <article class="panel"><div class="panel-heading"><div><span class="eyebrow">MINI LIBRARY</span><h3>Hydration learning center</h3></div><span class="tag">Earn 20 XP per lesson</span></div><div id="lessonGrid" class="lesson-grid"></div></article>
+      <div class="content-grid"><article class="panel"><div class="panel-heading"><div><span class="eyebrow">TEST YOUR KNOWLEDGE</span><h3>Daily hydration quiz</h3></div><span class="tag">Up to 30 XP</span></div><div id="quizArea"></div></article>
+      <article class="panel"><div class="panel-heading"><div><span class="eyebrow">REAL-LIFE CHOICES</span><h3>What would you do?</h3></div><span class="tag">15 XP</span></div><div id="scenarioArea"></div></article></div>
+      <article class="panel"><div class="panel-heading"><div><span class="eyebrow">RANK COLLECTION</span><h3>Your learning borders</h3></div></div><div id="rankGrid" class="rank-grid"></div><p class="muted small">XP comes from lessons, quizzes, and scenarios. Ranks do not measure health or drinking volume.</p></article>
+    </section>
+
     <section id="view-history" class="view">
       <div class="section-heading"><span class="eyebrow">YOUR RECORDS</span><h2>My water history</h2><p class="muted">Review or remove an entry if you logged it by mistake.</p></div>
       <article class="panel"><div class="panel-heading"><h3>Recent entries</h3><button class="text-btn" id="clearHistory">Clear my logs</button></div><div id="historyList" class="history-list"></div></article>
@@ -89,6 +100,14 @@
 
     <section id="view-profile" class="view">
       <div class="section-heading"><span class="eyebrow">PARTICIPANT DETAILS</span><h2>My profile</h2><p class="muted">Your profile is saved only in this browser on this device.</p></div>
+      <article class="panel avatar-panel">
+        <div class="avatar-preview-wrap"><div id="profileAvatar" class="profile-avatar frame-bronze">🧑‍🎓</div><div><span class="eyebrow">YOUR PLAYER CARD</span><h3 id="avatarPlayerName">AquaTrack Explorer</h3><p class="muted" id="avatarRankLabel">Bronze Learner · 0 XP</p></div></div>
+        <div class="avatar-customizer">
+          <label>Choose your avatar<select id="avatarChoice"><option>🧑‍🎓</option><option>👩‍🎓</option><option>👨‍🎓</option><option>🧑‍🚀</option><option>🦊</option><option>🐼</option><option>🐸</option><option>🐱</option><option>🐶</option><option>🐢</option><option>🐧</option><option>🦉</option><option>🐳</option><option>🌻</option></select></label>
+          <label>Avatar background<select id="avatarColor"><option value="mint">Mint</option><option value="sky">Sky blue</option><option value="lavender">Lavender</option><option value="peach">Peach</option><option value="sunshine">Sunshine</option></select></label>
+        </div>
+        <p class="muted small">Your border rank is earned from learning activities, not from how much water you drink.</p>
+      </article>
       <article class="panel">
         <form id="profileForm" class="form-grid">
           <label>Participant ID<input id="participantId" required maxlength="40" placeholder="Your assigned research ID"></label>
@@ -116,5 +135,6 @@
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="assets/app.js"></script>
+  <script src="assets/academy.js"></script>
 </body>
 </html>
